@@ -1,60 +1,18 @@
-# GridPulse — Energy Forecasting & Analytics
+# GridPulse: French Electricity Demand Analytics
 
-End-to-end portfolio project for **French electricity demand analytics and forecasting**, using public electricity and weather APIs, Python, PostgreSQL, machine learning and Power BI.
+**Status: planning.** This repository outlines a proposed electricity demand analytics and forecasting project for France. It currently contains project documentation only.
 
-> **Status:** Phase 0 — repository foundation. Forecasts, pipelines and dashboards are not implemented yet.
+## Project questions
 
-## Project goals
-- Ingest documented public electricity and weather data reproducibly.
-- Validate completeness, timestamps, units and data quality before analysis.
-- Model reliable analytical data in PostgreSQL for Power BI.
-- Compare one-day-ahead forecasts against seasonal-naive baselines using leakage-safe chronological backtests.
-- Monitor predictions, uncertainty and data freshness in an interactive report.
+- How does demand vary by hour, weekday, season, and weather?
+- How well do simple historical baselines perform compared with weather-aware forecasts?
+- Which forecast errors matter most for peak-demand analysis?
 
-## Planned architecture
-```text
-RTE + Open-Meteo APIs
-        |
-        v
-Python ingestion + validation
-        |
-        v
-PostgreSQL: raw -> staging -> marts
-        |                     ^
-        v                     |
-Feature engineering -> backtesting / model training -> stored forecasts
-        |
-        +--------------------------> Power BI semantic model + reports
-```
+## Proposed workflow
 
-See [architecture](docs/architecture.md), [project roadmap](docs/roadmap.md) and [data contracts](docs/data-contracts.md).
+1. Document public electricity demand and weather sources, including time zones, units, and geographic coverage.
+2. Build reproducible ingestion and validation for timestamps, gaps, and duplicate observations.
+3. Compare forecasting methods using chronological holdouts and report performance against a simple baseline.
+4. Present demand patterns, forecasts, and limitations in a Power BI dashboard.
 
-## Getting started (Phase 0)
-Requires Python 3.11+.
-
-```bash
-git clone https://github.com/MOULAYID/gridpulse-energy-forecasting-analytics.git
-cd gridpulse-energy-forecasting-analytics
-python -m venv .venv
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pytest
-```
-
-Copy `.env.example` to `.env` when configuring the database later. Do not commit `.env` or API credentials.
-
-## Repository layout
-- `src/gridpulse/`: reusable Python package (ingestion, quality, transformations, forecasting).
-- `sql/`: PostgreSQL DDL and analytic SQL.
-- `powerbi/`: Power BI project files and DAX documentation when implemented.
-- `tests/`: unit and integration tests.
-- `docs/`: architecture, contracts, decisions, roadmap and results.
-- `notebooks/`: exploration only; reusable logic goes in `src/`.
-- `data/`: local raw/interim/processed data; excluded from Git.
-
-## Engineering principles
-Time zones are explicit (UTC in storage, Europe/Paris only for reporting), forecasts have an **issue time** and a **target time**, and backtests never read observations or weather forecasts that were unavailable at prediction time.
-
-## License
-MIT (see `LICENSE`). Data sources remain subject to their own terms and attribution requirements.
+The planned stack includes Python, PostgreSQL, and Power BI. There is no runnable pipeline, trained model, or dashboard to install yet.
