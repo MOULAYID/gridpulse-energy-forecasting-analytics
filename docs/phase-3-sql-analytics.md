@@ -2,7 +2,6 @@
 
 ## Build views (Git Bash)
 ```bash
-git pull origin chore/phase-0-project-foundation
 source .venv/Scripts/activate
 python -m gridpulse.storage.marts_cli
 
