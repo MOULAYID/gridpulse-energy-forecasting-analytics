@@ -6,7 +6,7 @@ GridPulse is a Python and PostgreSQL prototype for analyzing French electricity 
 
 - Python ingestion and validation for timestamps, units, duplicate readings, and gaps.
 - Idempotent PostgreSQL loading and hourly, daily, and completeness views.
-- A Docker Compose configuration for local PostgreSQL and a unit test suite.
+- A Docker Compose configuration for local PostgreSQL, a unit test suite, and the [GridPulse Power BI Desktop report](powerbi/GridPulse.pbix).
 
 The current reporting views group observations by UTC. Estimated energy totals are available only for complete intervals. See the [SQL analytics notes](docs/phase-3-sql-analytics.md) for definitions and caveats.
 

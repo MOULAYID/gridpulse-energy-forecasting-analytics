@@ -1,7 +1,7 @@
-# Power BI
+# GridPulse Power BI report
 
-Store authored Power BI Project (PBIP) and TMDL source-controlled files here when the semantic model and report exist. Do not commit local caches, credentials, or large generated model data.
+Open [GridPulse.pbix](GridPulse.pbix) in Power BI Desktop to explore the electricity-demand report. The workbook uses the GridPulse PostgreSQL views for hourly demand, daily demand, and completeness checks.
 
-Planned report pages: Executive Overview, Forecast & Accuracy, Energy Mix, Demand Drivers, Data Quality.
+To refresh the workbook against your own database, build the views using the [SQL analytics guide](../docs/phase-3-sql-analytics.md), then configure the PostgreSQL source and credentials in Power BI Desktop.
 
-Report data is sourced from PostgreSQL analytical marts and persisted forecast tables. DAX measures belong in the semantic model; heavy reshaping should happen upstream.
+Forecast and accuracy reporting remains on the [project roadmap](../docs/roadmap.md).
